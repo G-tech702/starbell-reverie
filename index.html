@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17122e">
+<title>星铃物语 · STARBELL REVERIE｜二次元 3D 冒险</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0' stop-color='%23fff4c9'/%3E%3Cstop offset='1' stop-color='%23ff7fb3'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='38' r='19' fill='url(%23g)'/%3E%3Cpath d='M32 4l5.4 13.3L52 18l-10.6 9.2L44.5 42 32 34.2 19.5 42l3.1-14.8L12 18l14.6-.7z' fill='%23fff0bd' stroke='%235c3d76' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="title">
+
+<!-- ============ SVG 图标库 ============ -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-crest" viewBox="0 0 64 64">
+    <circle cx="32" cy="39" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    <path d="M32 7l5.1 12.5L50 20.2l-9.8 8.8 2.8 14.1L32 35.9l-11 7.2 2.8-14.1L14 20.2l12.9-.7z" fill="currentColor" opacity=".92"/>
+    <path d="M22 46.5c2.8 4.2 16.2 4.2 20 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="32" cy="57" r="2.7" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24">
+    <path d="M12 1.8l2.1 7.4 7.7 2.8-7.7 2.8L12 22.2l-2.1-7.4L2.2 12l7.7-2.8z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24">
+    <path d="M20.6 2.8l-9.2 9.2M20.6 2.8l-1.2 6.5-8.9 8.9-2.1-2.1 8.9-8.9z" fill="currentColor" opacity=".95"/>
+    <path d="M7.2 14.6l2.2 2.2M5.4 16.4l-2.7 2.7 2.2 2.2 2.7-2.7M4.1 21.7l2.8-2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-crescent" viewBox="0 0 24 24">
+    <path d="M14.8 3.2c-4.7.9-7.4 5.4-6.4 9.8.9 3.9 4.5 6.5 8.6 6.4-2.6 1.4-5.8 1.5-8.6.3C3.9 17.8 1.5 12.9 3.3 8.6 4.8 4.9 8.3 2.5 12 2.4c.9 0 1.9.25 2.8.8z" fill="currentColor"/>
+    <path d="M18.8 7.2l.85 2.35 2.35.85-2.35.85-.85 2.35-.85-2.35-2.35-.85 2.35-.85z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24">
+    <path d="M3 6h10M2 11h10M4 16h8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M14.2 7.4L21 12l-6.8 4.6 1.7-4.6z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24">
+    <path d="M12 20V5M6.4 10.4L12 4.8l5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+  <symbol id="i-burst" viewBox="0 0 24 24">
+    <path d="M12 1.6l1.8 6.3 5.5-3.5-3.5 5.5 6.3 1.8-6.3 1.8 3.5 5.5-5.5-3.5-1.8 6.3-1.8-6.3-5.5 3.5 3.5-5.5-6.3-1.8 6.3-1.8-3.5-5.5 5.5 3.5z" fill="currentColor"/>
+    <circle cx="12" cy="11.8" r="2.4" fill="currentColor" opacity=".45"/>
+  </symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24">
+    <path d="M4 9.2h3.2L12 5.4v13.2l-4.8-3.8H4z" fill="currentColor"/>
+    <path d="M15 8.4c1.7 1.9 1.7 5.3 0 7.2M17.8 5.7c3.2 3.3 3.2 9.3 0 12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24">
+    <path d="M4 9.2h3.2L12 5.4v13.2l-4.8-3.8H4z" fill="currentColor"/>
+    <path d="M15.2 9.2l5.6 5.6M20.8 9.2l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-full" viewBox="0 0 24 24">
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24">
+    <rect x="6.2" y="5" width="4" height="14" rx="1.2" fill="currentColor"/>
+    <rect x="13.8" y="5" width="4" height="14" rx="1.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M4 12h15M13 5.8l6.2 6.2-6.2 6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24">
+    <rect x="6.5" y="2.8" width="11" height="18.4" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 3v6" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 3.2c2.8 0 5.2 2 5.2 5.4H12z" fill="currentColor" opacity=".5"/>
+  </symbol>
+</svg>
+
+<div id="app"></div>
+
+<!-- ============ 启动加载 ============ -->
+<div id="boot">
+  <div class="boot-inner">
+    <svg class="boot-crest"><use href="#i-crest"/></svg>
+    <div class="boot-title">星铃物语</div>
+    <div class="boot-sub" id="bootText">正在唤醒沉睡的星铃…</div>
+    <div class="boot-dots"><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<!-- ============ 标题界面 ============ -->
+<div id="titleScreen" class="screen title-screen">
+  <div class="title-shade"></div>
+  <div class="title-glow"></div>
+  <header class="title-top">
+    <div class="brand-mini">
+      <svg class="brand-mark"><use href="#i-crest"/></svg>
+      <div class="brand-text"><b>星铃物语</b><span>STARBELL REVERIE</span></div>
+    </div>
+    <div class="title-utils">
+      <button class="icon-btn" id="titleSoundBtn" aria-label="音乐开关" title="音乐开关"><svg><use href="#i-sound"/></svg></button>
+      <button class="icon-btn" id="titleHelpBtn" aria-label="操作说明" title="操作说明"><span class="glyph">?</span></button>
+    </div>
+  </header>
+  <div class="title-vertical">星の鈴が、夜を照らす。</div>
+  <main class="title-main">
+    <div class="title-copy">
+      <div class="eyebrow"><span class="line"></span><span>星铃学园 · 黄昏奇谭</span><span class="line"></span></div>
+      <h1 class="title-logo">
+        <span class="logo-main">星铃物语</span>
+        <span class="logo-sub"><i></i>STARBELL REVERIE<i></i></span>
+      </h1>
+      <p class="title-lead">黄昏将尽，八枚星铃在学园中悄然苏醒。<br>少女执起星辉之刃，赴一场与夜色的约定。</p>
+      <div class="title-tags"><span>3D 自由探索</span><span>连斩战斗</span><span>Boss 对决</span></div>
+      <div class="title-actions">
+        <button class="btn primary" id="startBtn">
+          <span class="btn-copy"><b>开始冒险</b><small>START ADVENTURE</small></span>
+          <svg class="btn-arrow"><use href="#i-arrow"/></svg>
+        </button>
+        <button class="btn subtle" id="howtoBtn">操作说明</button>
+      </div>
+      <div class="title-note"><kbd>Enter</kbd><span>开始 · 单人离线 · 键鼠 / 触屏</span></div>
+    </div>
+  </main>
+  <footer class="title-foot">
+    <span>星铃学园 · 黄昏奇谭</span>
+    <span id="bestRecord">最佳纪录 · --:--</span>
+  </footer>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" aria-hidden="true">
+  <div class="hud-top">
+    <section class="player-card glass">
+      <div class="portrait-wrap">
+        <canvas id="portrait" width="160" height="160"></canvas>
+        <span class="portrait-level">LV.01</span>
+      </div>
+      <div class="player-meta">
+        <div class="player-head">
+          <span class="player-name">星野 铃</span>
+          <span class="player-role">见习星铃使</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">生命</span>
+          <div class="bar hp"><i id="hpFill"></i></div>
+          <span class="bar-num" id="hpText">100</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">星辉</span>
+          <div class="bar energy"><i id="energyFill"></i></div>
+          <span class="bar-num" id="energyText">0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="objective glass">
+      <div class="chapter">CHAPTER 01 <i></i> 星铃之夜</div>
+      <div class="objective-line">
+        <svg class="obj-star"><use href="#i-spark"/></svg>
+        <span id="objectiveText">寻找散落的星铃</span>
+        <b id="objectiveCount">0 / 8</b>
+      </div>
+      <div class="bell-dots" id="bellDots"></div>
+      <div class="objective-foot"><span id="timer">00:00</span><i></i><span>星铃学园 · 黄昏</span></div>
+    </section>
+
+    <div class="hud-right">
+      <div class="utility-bar">
+        <button class="icon-btn" id="helpBtn" title="帮助 (H)" aria-label="帮助"><span class="glyph">?</span></button>
+        <button class="icon-btn" id="soundBtn" title="声音 (M)" aria-label="声音"><svg><use href="#i-sound"/></svg></button>
+        <button class="icon-btn" id="fullBtn" title="全屏 (F)" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+        <button class="icon-btn" id="pauseBtn" title="暂停 (Esc)" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+      </div>
+      <div class="minimap glass">
+        <canvas id="minimap" width="320" height="320"></canvas>
+        <span class="minimap-n">N</span>
+        <div class="minimap-label">星铃学园</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="boss-bar" id="bossBar" aria-hidden="true">
+    <div class="boss-head">
+      <span class="boss-kicker">NIGHT QUEEN</span>
+      <b class="boss-name">夜蚀女王 · 夜琉璃</b>
+      <span class="boss-phase" id="bossPhase">PHASE I</span>
+    </div>
+    <div class="boss-track"><i id="bossFill"></i><span class="boss-notch"></span></div>
+  </div>
+
+  <div class="combo" id="combo"><b id="comboNum">2</b><span>HITS</span><small>连击</small></div>
+  <div class="tip" id="tip" role="status"></div>
+
+  <div class="skill-dock" id="skillDock">
+    <button class="skill" id="skAttack" title="连斩 (J / 左键)" aria-label="连斩">
+      <span class="skill-orb"><span class="skill-cd"></span><svg><use href="#i-sword"/></svg></span>
+      <span class="skill-key">J</span><span class="skill-name">连斩</span>
+    </button>
+    <button class="skill" id="skSkill" title="星轮斩 (K / 右键)" aria-label="星轮斩">
+      <span class="skill-orb"><span class="skill-cd"></span><svg><use href="#i-crescent"/></svg></span>
+      <span class="skill-key">K</span><span class="skill-name">星轮斩</span>
+    </button>
+    <button class="skill" id="skDash" title="瞬步 (Shift)" aria-label="瞬步">
+      <span class="skill-orb"><span class="skill-cd"></span><svg><use href="#i-dash"/></svg></span>
+      <span class="skill-key">Shift</span><span class="skill-name">瞬步</span>
+    </button>
+    <button class="skill ult" id="skUlt" title="星铃终式 (R)" aria-label="星铃终式">
+      <span class="skill-orb"><span class="skill-cd"></span><svg><use href="#i-burst"/></svg></span>
+      <span class="skill-key">R</span><span class="skill-name">终式</span>
+    </button>
+  </div>
+
+  <div class="camera-hint"><kbd>右键拖动</kbd> 旋转视角<i></i><kbd>滚轮</kbd> 缩放</div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+
+<!-- ============ 触屏控制 ============ -->
+<div id="touchControls" aria-hidden="true">
+  <div class="joystick" id="joystick">
+    <div class="joy-base"><div class="joy-knob" id="joyKnob"></div></div>
+    <span>移动</span>
+  </div>
+  <div class="touch-actions">
+    <button class="tbtn small" id="tJump" aria-label="跳跃"><svg><use href="#i-jump"/></svg></button>
+    <button class="tbtn small" id="tDash" aria-label="瞬步"><svg><use href="#i-dash"/></svg></button>
+    <button class="tbtn medium" id="tSkill" aria-label="星轮斩"><svg><use href="#i-crescent"/></svg></button>
+    <button class="tbtn big" id="tAttack" aria-label="连斩"><svg><use href="#i-sword"/></svg></button>
+    <button class="tbtn ult" id="tUlt" aria-label="星铃终式"><svg><use href="#i-burst"/></svg></button>
+  </div>
+</div>
+
+<!-- ============ 画面特效层 ============ -->
+<div class="letterbox" id="letterbox" aria-hidden="true"><i class="lb-top"></i><i class="lb-bottom"></i></div>
+<div class="screen-fx vignette"></div>
+<div class="screen-fx hurt" id="hurtFx"></div>
+<div class="screen-fx white" id="whiteFx"></div>
+
+<div id="banner" class="banner" aria-live="polite">
+  <div class="banner-kicker" id="bannerKicker"></div>
+  <div class="banner-line"><i></i><b id="bannerTitle"></b><i></i></div>
+  <div class="banner-sub" id="bannerSub"></div>
+</div>
+
+<div id="cutin" class="cutin" aria-hidden="true">
+  <div class="cutin-band"></div>
+  <div class="cutin-lines"></div>
+  <div class="cutin-portrait" id="cutinPortrait"></div>
+  <div class="cutin-inner">
+    <div class="cutin-kicker">STARBELL FINAL FORM</div>
+    <div class="cutin-title">星铃终式<small>流星群</small></div>
+    <div class="cutin-sub">METEOR REQUIEM</div>
+  </div>
+</div>
+
+<!-- ============ 暂停 ============ -->
+<div class="modal-layer" id="pauseModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="pause"></div>
+  <div class="modal-card pause-card">
+    <div class="modal-kicker">PAUSED</div>
+    <h2>夜色暂歇</h2>
+    <p class="modal-desc">星铃仍在等待，冒险尚未结束。</p>
+    <div class="pause-actions">
+      <button class="btn primary wide" id="resumeBtn">继续游戏<svg class="btn-arrow"><use href="#i-arrow"/></svg></button>
+      <button class="btn subtle wide" id="restartBtn">重新开始</button>
+      <button class="btn subtle wide" id="pauseHelpBtn">操作说明</button>
+      <button class="btn subtle wide" id="toTitleBtn">返回标题</button>
+    </div>
+    <div class="pause-settings">
+      <div class="setting-row"><span>音乐与音效</span><button class="toggle" id="pauseSoundBtn">开启</button></div>
+      <div class="setting-row"><span>画面质量</span><button class="toggle" id="qualityBtn">高清</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 操作说明 ============ -->
+<div class="modal-layer" id="helpModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="help"></div>
+  <div class="modal-card help-card">
+    <button class="modal-close" id="helpCloseBtn" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <div class="modal-kicker">HOW TO PLAY</div>
+    <h2>星铃使手册</h2>
+    <div class="help-grid">
+      <div class="help-group">
+        <h3><span>01</span>探索</h3>
+        <div class="help-row"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span>移动</span></div>
+        <div class="help-row"><div class="keys"><kbd>Space</kbd></div><span>跳跃</span></div>
+        <div class="help-row"><div class="keys"><kbd>右键拖动</kbd></div><span>旋转视角</span></div>
+        <div class="help-row"><div class="keys"><kbd>滚轮</kbd></div><span>缩放镜头</span></div>
+        <div class="help-row"><div class="keys"><kbd>鼠标</kbd><span class="or">左键</span></div><span>挥剑攻击</span></div>
+      </div>
+      <div class="help-group">
+        <h3><span>02</span>战斗</h3>
+        <div class="help-row"><div class="keys"><kbd>J</kbd><span class="or">左键</span></div><span>三段连斩</span></div>
+        <div class="help-row"><div class="keys"><kbd>K</kbd><span class="or">右键</span></div><span>星轮斩 · 消耗 35 星辉</span></div>
+        <div class="help-row"><div class="keys"><kbd>Shift</kbd></div><span>瞬步 · 短暂无敌</span></div>
+        <div class="help-row"><div class="keys"><kbd>R</kbd></div><span>星铃终式 · 需要 100 星辉</span></div>
+        <div class="help-row"><div class="keys"><kbd>Esc</kbd><span class="or">P</span></div><span>暂停</span></div>
+      </div>
+    </div>
+    <div class="help-tips">
+      <div><b>星铃</b><span>触碰即可收集。集齐 8 枚，沉睡的夜蚀女王将会现身。</span></div>
+      <div><b>星辉</b><span>攻击命中与收集星铃都会积攒。紫色光圈是敌人的攻击预告，用瞬步穿越或拉开距离。</span></div>
+    </div>
+    <div class="help-foot"><kbd>H</kbd> 打开 / 关闭说明<i></i><kbd>M</kbd> 静音<i></i><kbd>F</kbd> 全屏</div>
+  </div>
+</div>
+
+<!-- ============ 结算 ============ -->
+<div class="modal-layer" id="resultModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-card result-card" id="resultCard">
+    <div class="result-copy">
+      <div class="modal-kicker" id="resultKicker">MISSION COMPLETE</div>
+      <h2 id="resultTitle">夜明けの星铃</h2>
+      <p class="modal-desc" id="resultDesc">夜色退去，星铃学园迎来了新的黎明。</p>
+      <div class="result-rank" id="resultRankWrap"><span>RANK</span><b id="resultRank">S</b></div>
+      <div class="result-actions">
+        <button class="btn primary" id="resultRetryBtn">再次挑战<svg class="btn-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="btn subtle" id="resultTitleBtn">返回标题</button>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="stat"><span>用时</span><b id="statTime">00:00</b></div>
+      <div class="stat"><span>星铃</span><b id="statBells">8 / 8</b></div>
+      <div class="stat"><span>击败蚀影</span><b id="statKills">0</b></div>
+      <div class="stat"><span>最高连击</span><b id="statCombo">0</b></div>
+      <div class="stat"><span>最终得分</span><b id="statScore">0</b></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/models.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

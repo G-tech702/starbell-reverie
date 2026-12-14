@@ -1,0 +1,12 @@
+# 录制/后期工作区（不属于游戏本体）
+video/
+showcase.html
+js/showcase.js
+
+# 媒体与临时文件
+*.mp4
+*.mov
+*.png.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
