@@ -8,6 +8,10 @@
 
 ## 立即开始
 
+**在线直接玩：** https://g-tech702.github.io/starbell-reverie/
+
+本地离线玩：
+
 1. 双击 `启动游戏.bat`，或直接双击 `index.html`。
 2. 建议使用 **Microsoft Edge / Google Chrome** 桌面版打开。
 3. 无需安装、无需联网，所有代码、贴图、音乐与音效都在本地生成。
